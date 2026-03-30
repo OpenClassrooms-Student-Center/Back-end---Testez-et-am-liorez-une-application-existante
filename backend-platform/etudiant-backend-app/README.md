@@ -13,3 +13,10 @@ Application exemple qui consomme `auth-core`.
 mvn -f backend-platform/etudiant-backend-app/pom.xml spring-boot:run
 ```
 
+## Documentation associee
+
+- Contrat API: `../docs/openapi.yaml`
+- Plan de test: `../TESTING.md`
+- Securite: `../SECURITY.md`
+- Performance: `../PERF.md`
+

@@ -1,0 +1,58 @@
+# TESTING
+
+## Objectif
+
+Documenter le plan de test du prototype backend et les verifications minimales a executer avant livraison.
+
+## Perimetre actuel
+
+- Module `auth-core`
+- Module `etudiant-backend-app`
+- Flux couvert: authentification JWT (`/api/login`, `/api/me`)
+
+## Strategie
+
+- Tests unitaires sur la logique JWT (`auth-core`)
+- Tests d'integration Spring sur le flux d'authentification (`etudiant-backend-app`)
+- Execution globale via Maven au niveau du monorepo
+
+## Cas critiques et criteres d'acceptation
+
+| ID | Fonctionnalite | Type | Critere d'acceptation |
+|---|---|---|---|
+| T-01 | Generation de token JWT | Unitaire | Le token retourne est non vide |
+| T-02 | Extraction du login depuis JWT | Unitaire | Le login extrait correspond a l'utilisateur authentifie |
+| T-03 | Validation de token pour le bon utilisateur | Unitaire | `isTokenValid` retourne `true` |
+| T-04 | Login API | Integration | `POST /api/login` retourne `200` + `token` |
+| T-05 | Acces protege avec token valide | Integration | `GET /api/me` retourne `200` |
+| T-06 | Acces protege sans token | Integration | `GET /api/me` retourne `401` |
+
+## Commandes d'execution
+
+Depuis la racine `backend-platform`:
+
+```powershell
+mvn -f pom.xml clean test
+```
+
+Execution module par module:
+
+```powershell
+mvn -f auth-core/pom.xml test
+mvn -f etudiant-backend-app/pom.xml test
+```
+
+## Resultat actuel connu
+
+- Les tests unitaires de `JwtService` sont presentes dans `auth-core/src/test/java/com/youssefdev/authcore/jwt/JwtServiceTest.java`.
+- Les tests d'integration du flux auth sont presentes dans `etudiant-backend-app/src/test/java/com/youssefdev/etudiant/AuthFlowIntegrationTest.java`.
+
+## Couverture
+
+- La mesure de couverture n'est pas encore activee dans la CI.
+- Objectif de mission: atteindre un seuil de 70%+ et publier un rapport (JaCoCo recommande).
+
+## Prochaine amelioration recommande
+
+- Ajouter des tests JWT de robustesse: token invalide, token expire, utilisateur different.
+

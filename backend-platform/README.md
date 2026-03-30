@@ -54,3 +54,12 @@ Activer le template de commit en local:
 git config commit.template .gitmessage
 ```
 
+## Livrables mission
+
+- Plan de tests: `TESTING.md`
+- Securite: `SECURITY.md`
+- Performance: `PERF.md`
+- Maintenance: `MAINTENANCE.md`
+- Contrat API: `docs/openapi.yaml`
+- Modele de donnees: `docs/data-model.md`
+
