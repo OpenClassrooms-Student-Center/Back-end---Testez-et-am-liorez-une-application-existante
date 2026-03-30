@@ -49,10 +49,24 @@ mvn -f etudiant-backend-app/pom.xml test
 
 ## Couverture
 
-- La mesure de couverture n'est pas encore activee dans la CI.
-- Objectif de mission: atteindre un seuil de 70%+ et publier un rapport (JaCoCo recommande).
+- Etat actuel: mesure de couverture non activee dans la CI.
+- Objectif de mission: atteindre un seuil de 70%+ et publier un rapport.
+- Outil recommande: JaCoCo (rapport HTML/XML + seuil minimal).
+
+### Commande cible (apres activation JaCoCo)
+
+```powershell
+mvn -f pom.xml clean verify
+```
+
+### Ecart a combler pour le rendu
+
+- Ajouter des tests des fonctionnalites metier a venir (upload/download/partage).
+- Ajouter des tests de robustesse auth (token invalide/expire/utilisateur different).
+- Capturer un rapport de couverture date et l'inclure dans le dossier de livrables.
 
 ## Prochaine amelioration recommande
 
 - Ajouter des tests JWT de robustesse: token invalide, token expire, utilisateur different.
+
 

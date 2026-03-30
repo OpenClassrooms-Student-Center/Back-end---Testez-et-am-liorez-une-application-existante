@@ -15,12 +15,13 @@ Exemples:
 ## Commits
 
 - Format: Conventional Commits
+- Langue: resume du commit en francais
 - Modele local: `./.gitmessage`
 
 Exemples:
-- `feat(auth-core): add claim extraction helper`
-- `fix(etudiant-app): handle invalid token as 401`
-- `test(auth-core): add expired token test`
+- `feat(auth-core): ajouter un helper d'extraction des claims`
+- `fix(etudiant-app): gerer un token invalide en 401`
+- `test(auth-core): ajouter un test de token expire`
 
 Configurer le template de commit (une seule fois):
 
@@ -59,4 +60,5 @@ La CI est definie dans `.github/workflows/ci-maven.yml`:
 - Ne pas commiter `target/`
 - Ne pas commiter de secrets (`.env`, `*.pem`, `*.key`)
 - Garder les warnings techniques sous controle (deprecation, config)
+
 

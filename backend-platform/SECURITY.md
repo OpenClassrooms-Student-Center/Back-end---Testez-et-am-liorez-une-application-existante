@@ -31,18 +31,35 @@ Fichier concerne: `etudiant-backend-app/src/main/resources/application.yml`
 - Utiliser des variables d'environnement pour les secrets hors environnement local.
 - Conserver des secrets differents par environnement (dev/test/prod).
 
-## Scan de securite (a produire pour le rendu)
+## Methodologie de scan
 
-Commande Maven utile:
+### Dependances (CVE)
 
-```powershell
-mvn -f pom.xml dependency:tree
-```
+- Outil utilise: validation CVE sur dependances Maven.
+- Date du scan: 2026-03-30.
+- Perimetre scanne (direct dependencies):
+  - `org.springframework.boot:spring-boot-starter-web@3.5.5`
+  - `org.springframework.boot:spring-boot-starter-security@3.5.5`
+  - `org.springframework.boot:spring-boot-starter-test@3.5.5`
+  - `io.jsonwebtoken:jjwt-api@0.12.6`
+  - `io.jsonwebtoken:jjwt-impl@0.12.6`
+  - `io.jsonwebtoken:jjwt-jackson@0.12.6`
+  - `org.projectlombok:lombok@1.18.38`
 
-Exemple d'outils a integrer en CI (selon contexte de rendu):
+### Secrets
 
-- Scan CVE des dependances Maven
-- Secret scanning GitHub
+- Verifications manuelles en cours dans le repo.
+- Secret scanning automatise recommande en CI (GitHub Advanced Security ou equivalent).
+
+## Resultats du scan
+
+- CVE connues trouvees sur le perimetre ci-dessus: **0**.
+- Niveau de risque immediat sur dependances directes: **faible**.
+
+## Limites du resultat
+
+- Le scan couvre les dependances directes; les transitives doivent etre surveillees en CI.
+- Un scan ponctuel ne remplace pas une surveillance continue.
 
 ## Risques residuels identifies
 
@@ -50,9 +67,11 @@ Exemple d'outils a integrer en CI (selon contexte de rendu):
 - Pas de gestion de rotation/revocation de token.
 - Pas de gestion avancee anti-bruteforce sur l'endpoint login.
 
-## Plan de remediation court terme
+## Plan de remediation court terme (priorise)
 
 1. Externaliser les secrets par variables d'environnement.
-2. Ajouter une verification de robustesse des tokens (tests supplementaires).
-3. Integrer un scan de dependances dans la CI et traiter les CVE critiques.
+2. Integrer un scan CVE en CI (PR + nightly) et traiter les CVE High/Critical en priorite.
+3. Ajouter une verification de robustesse des tokens (tests supplementaires).
+4. Activer un secret scanning automatique et definir une procedure de rotation des secrets.
+
 

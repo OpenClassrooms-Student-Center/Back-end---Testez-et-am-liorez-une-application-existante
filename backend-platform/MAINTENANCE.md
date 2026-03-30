@@ -17,6 +17,7 @@ Definir une base de maintenance technique du prototype pour garantir sa stabilit
 - Mise a jour des dependances non critiques
 - Revue des warnings de deprecation
 - Revue de la documentation d'exploitation
+- Reevaluation des risques securite/performance ouverts
 
 ## Procedure de mise a jour des dependances
 
@@ -51,4 +52,11 @@ mvn -f pom.xml clean test
 2. Integrer scan CVE automatique.
 3. Ajouter tests de non-regression sur les scenarios critiques.
 4. Formaliser la release (tag + changelog).
+
+## Critere de sortie de maintenance par release
+
+- Tests `clean test` passent sur les deux modules.
+- Aucun incident bloquant ouvert.
+- Documentation d'exploitation synchronisee avec le code livre.
+
 

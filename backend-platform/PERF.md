@@ -66,3 +66,13 @@ export default function () {
 - Aucun benchmark versionne pour l'instant.
 - Action a faire: ajouter un dossier `perf/` avec scripts k6 et resultat date.
 
+## Format de resultat attendu (rendu)
+
+- Date d'execution du test
+- Environnement de test (machine locale, JVM, profil)
+- Parametres de charge (VU, duree)
+- Metriques: p95, p99, req/s, taux d'erreur
+- Conclusion: conforme/non conforme au budget cible
+- Actions d'optimisation proposees
+
+

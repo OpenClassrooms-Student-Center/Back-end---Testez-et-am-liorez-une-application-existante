@@ -1,21 +1,22 @@
-# Format: type(scope): short summary (imperative, <= 72 chars)
+# Format: type(scope): resume court en francais (imperatif, <= 72 caracteres)
 #
 # Types conseilles:
 # feat, fix, docs, test, refactor, chore, ci, build
 #
 # Exemple:
-# feat(auth-core): add token expiration validation
+# feat(auth-core): ajouter la verification d'expiration du token
 
 
-# Why:
+# Pourquoi:
 # - contexte metier / technique
 #
-# What:
+# Quoi:
 # - changements principaux
 #
 # Tests:
 # - commandes executees / resultats
 #
-# Refs:
-# - closes #123
+# References:
+# - ferme #123
+
 
