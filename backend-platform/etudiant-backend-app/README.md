@@ -9,7 +9,18 @@ Application exemple qui consomme `auth-core`.
 
 ## Lancer l'application
 
+Variables d'environnement requises:
+
+- `JWT_SECRET` (obligatoire)
+- `JWT_EXPIRATION_MILLIS` (optionnel, defaut `86400000`)
+- `APP_AUTH_DEMO_USER_LOGIN` (obligatoire)
+- `APP_AUTH_DEMO_USER_PASSWORD` (obligatoire, ex: `{noop}demo123`)
+
 ```powershell
+setx JWT_SECRET "change_me_with_a_long_random_secret_key"
+setx APP_AUTH_DEMO_USER_LOGIN "demo"
+setx APP_AUTH_DEMO_USER_PASSWORD "{noop}demo123"
+
 mvn -f backend-platform/etudiant-backend-app/pom.xml spring-boot:run
 ```
 

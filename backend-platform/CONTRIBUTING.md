@@ -52,8 +52,16 @@ mvn -f pom.xml clean test
 
 La CI est definie dans `.github/workflows/ci-maven.yml`:
 - declenchement sur `push` et `pull_request` vers `main`
+- scan CVE dedie sur `pull_request` vers `main` et en nightly (`schedule`)
 - Java 21
 - commande: `mvn -B -ntp -f pom.xml clean verify`
+- scan CVE bloqueur: `-DfailBuildOnCVSS=7` (High/Critical)
+
+Verification locale recommandee avant PR (securite):
+
+```powershell
+mvn -B -ntp -f pom.xml org.owasp:dependency-check-maven:12.1.0:check -Dformat=HTML -Dformat=JSON -DfailBuildOnCVSS=7
+```
 
 ## Regles d'hygiene
 

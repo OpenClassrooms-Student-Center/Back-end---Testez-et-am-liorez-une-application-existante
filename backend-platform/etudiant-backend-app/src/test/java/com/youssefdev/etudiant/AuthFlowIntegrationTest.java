@@ -16,7 +16,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "jwt.secret=test_secret_key_for_integration_tests_very_long",
+        "app.auth.demo-user.login=demo",
+        "app.auth.demo-user.password={noop}demo123"
+})
 @AutoConfigureMockMvc
 class AuthFlowIntegrationTest {
 

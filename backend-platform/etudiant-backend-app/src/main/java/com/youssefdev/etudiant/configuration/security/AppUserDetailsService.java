@@ -1,6 +1,5 @@
 package com.youssefdev.etudiant.configuration.security;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -15,10 +14,9 @@ public class AppUserDetailsService implements UserDetailsService {
     private final String login;
     private final String password;
 
-    public AppUserDetailsService(@Value("${app.auth.demo-user.login:demo}") String login,
-                                 @Value("${app.auth.demo-user.password:demo123}") String password) {
-        this.login = login;
-        this.password = password;
+    public AppUserDetailsService(DemoUserProperties demoUserProperties) {
+        this.login = demoUserProperties.getLogin();
+        this.password = demoUserProperties.getPassword();
     }
 
     @Override

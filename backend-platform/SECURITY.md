@@ -31,12 +31,21 @@ Fichier concerne: `etudiant-backend-app/src/main/resources/application.yml`
 - Utiliser des variables d'environnement pour les secrets hors environnement local.
 - Conserver des secrets differents par environnement (dev/test/prod).
 
+Variables d'environnement attendues:
+
+- `JWT_SECRET` -> `jwt.secret`
+- `JWT_EXPIRATION_MILLIS` -> `jwt.expiration-millis`
+- `APP_AUTH_DEMO_USER_LOGIN` -> `app.auth.demo-user.login`
+- `APP_AUTH_DEMO_USER_PASSWORD` -> `app.auth.demo-user.password`
+
 ## Methodologie de scan
 
 ### Dependances (CVE)
 
 - Outil utilise: validation CVE sur dependances Maven.
 - Date du scan: 2026-03-30.
+- Surveillance continue: scan CI sur chaque Pull Request vers `main` + execution nightly.
+- Politique de blocage: echec CI si CVSS >= 7 (High/Critical).
 - Perimetre scanne (direct dependencies):
   - `org.springframework.boot:spring-boot-starter-web@3.5.5`
   - `org.springframework.boot:spring-boot-starter-security@3.5.5`
@@ -60,6 +69,20 @@ Fichier concerne: `etudiant-backend-app/src/main/resources/application.yml`
 
 - Le scan couvre les dependances directes; les transitives doivent etre surveillees en CI.
 - Un scan ponctuel ne remplace pas une surveillance continue.
+
+## Integration CI
+
+- Workflow: `.github/workflows/ci-maven.yml`
+- Job dedie: `cve-scan`
+- Commande utilisee:
+
+```powershell
+mvn -B -ntp -f pom.xml org.owasp:dependency-check-maven:12.1.0:check -Dformat=HTML -Dformat=JSON -DfailBuildOnCVSS=7
+```
+
+- Rapports publies en artefact CI:
+  - `dependency-check-report.html`
+  - `dependency-check-report.json`
 
 ## Risques residuels identifies
 

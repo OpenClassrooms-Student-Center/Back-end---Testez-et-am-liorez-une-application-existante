@@ -3,12 +3,12 @@ spring:
     name: etudiant-backend-app
 
 jwt:
-  secret: "starterkit_demo_secret_key_very_long_for_hs256_algorithm"
-  expiration-millis: 86400000
+  secret: ${JWT_SECRET}
+  expiration-millis: ${JWT_EXPIRATION_MILLIS:86400000}
 
 app:
   auth:
     demo-user:
-      login: demo
-      password: "{noop}demo123"
+      login: ${APP_AUTH_DEMO_USER_LOGIN}
+      password: ${APP_AUTH_DEMO_USER_PASSWORD}
 
