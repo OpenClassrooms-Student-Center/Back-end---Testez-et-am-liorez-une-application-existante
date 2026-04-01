@@ -20,7 +20,7 @@ Exemples:
 
 Exemples:
 - `feat(auth-core): ajouter un helper d'extraction des claims`
-- `fix(etudiant-app): gerer un token invalide en 401`
+- `fix(user-app): gerer un token invalide en 401`
 - `test(auth-core): ajouter un test de token expire`
 
 Configurer le template de commit (une seule fois):

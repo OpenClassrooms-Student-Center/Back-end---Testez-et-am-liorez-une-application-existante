@@ -8,12 +8,12 @@ Documenter le plan de test du prototype backend et les verifications minimales a
 
 - Module `auth-core`
 - Module `etudiant-backend-app`
-- Flux couvert: authentification JWT (`/api/login`, `/api/me`)
+- Flux couvert: authentification JWT du domaine user (`/api/login`, `/api/me`)
 
 ## Strategie
 
 - Tests unitaires sur la logique JWT (`auth-core`)
-- Tests d'integration Spring sur le flux d'authentification (`etudiant-backend-app`)
+- Tests d'integration Spring sur le flux d'authentification user (`etudiant-backend-app`)
 - Execution globale via Maven au niveau du monorepo
 
 ## Cas critiques et criteres d'acceptation
@@ -45,7 +45,7 @@ mvn -f etudiant-backend-app/pom.xml test
 ## Resultat actuel connu
 
 - Les tests unitaires de `JwtService` sont presentes dans `auth-core/src/test/java/com/youssefdev/authcore/jwt/JwtServiceTest.java`.
-- Les tests d'integration du flux auth sont presentes dans `etudiant-backend-app/src/test/java/com/youssefdev/etudiant/AuthFlowIntegrationTest.java`.
+- Les tests d'integration du flux auth sont presentes dans `etudiant-backend-app/src/test/java/com/youssefdev/user/AuthFlowIntegrationTest.java`.
 
 ## Couverture
 

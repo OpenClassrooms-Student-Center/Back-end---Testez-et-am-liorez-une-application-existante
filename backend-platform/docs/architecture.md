@@ -15,11 +15,11 @@ Contient le coeur technique reutilisable:
 
 ### `etudiant-backend-app`
 
-Contient la logique applicative:
+Contient la logique applicative du domaine user:
 - endpoint `/api/login`
 - filtre JWT HTTP
 - regles d'autorisation (`SecurityFilterChain`)
-- endpoint protege de demonstration
+- endpoint protege de demonstration (`/api/me`)
 
 ## Principe de separation
 

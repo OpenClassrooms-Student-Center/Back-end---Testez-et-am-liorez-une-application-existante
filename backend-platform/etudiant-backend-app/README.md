@@ -1,6 +1,6 @@
 # etudiant-backend-app
 
-Application exemple qui consomme `auth-core`.
+Application exemple du domaine user qui consomme `auth-core`.
 
 ## Endpoints
 

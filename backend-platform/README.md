@@ -2,7 +2,7 @@
 
 Monorepo Maven propre pour separer:
 - `auth-core`: librairie JWT reutilisable
-- `etudiant-backend-app`: application Spring Boot qui consomme `auth-core`
+- `etudiant-backend-app`: application Spring Boot du domaine user qui consomme `auth-core`
 
 ## Structure
 
