@@ -1,4 +1,4 @@
-package com.youssefdev.etudiant.service;
+package com.youssefdev.user.service;
 
 import com.youssefdev.authcore.jwt.JwtService;
 import lombok.RequiredArgsConstructor;
@@ -23,4 +23,5 @@ public class AuthService {
         return jwtService.generateToken(userDetails);
     }
 }
+
 

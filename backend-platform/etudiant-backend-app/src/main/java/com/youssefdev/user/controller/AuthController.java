@@ -1,8 +1,8 @@
-package com.youssefdev.etudiant.controller;
+package com.youssefdev.user.controller;
 
-import com.youssefdev.etudiant.dto.LoginRequest;
-import com.youssefdev.etudiant.dto.LoginResponse;
-import com.youssefdev.etudiant.service.AuthService;
+import com.youssefdev.user.dto.LoginRequest;
+import com.youssefdev.user.dto.LoginResponse;
+import com.youssefdev.user.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -33,4 +33,5 @@ public class AuthController {
         return ResponseEntity.ok(Map.of("login", principal.getName()));
     }
 }
+
 

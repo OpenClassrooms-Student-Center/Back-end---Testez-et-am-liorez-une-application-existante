@@ -1,6 +1,6 @@
 spring:
   application:
-    name: etudiant-backend-app
+    name: user-backend-app
 
 jwt:
   secret: ${JWT_SECRET}

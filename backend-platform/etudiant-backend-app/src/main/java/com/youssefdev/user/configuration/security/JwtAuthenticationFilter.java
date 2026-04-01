@@ -1,4 +1,4 @@
-package com.youssefdev.etudiant.configuration.security;
+package com.youssefdev.user.configuration.security;
 
 import com.youssefdev.authcore.jwt.JwtService;
 import jakarta.servlet.FilterChain;
@@ -52,4 +52,5 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 }
+
 

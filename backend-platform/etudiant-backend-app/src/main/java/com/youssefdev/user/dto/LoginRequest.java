@@ -1,4 +1,4 @@
-package com.youssefdev.etudiant.dto;
+package com.youssefdev.user.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
@@ -7,4 +7,5 @@ public record LoginRequest(
         @NotBlank String password
 ) {
 }
+
 

@@ -1,4 +1,4 @@
-package com.youssefdev.etudiant.configuration.security;
+package com.youssefdev.user.configuration.security;
 
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -30,4 +30,5 @@ public class DemoUserProperties {
         this.password = password;
     }
 }
+
 

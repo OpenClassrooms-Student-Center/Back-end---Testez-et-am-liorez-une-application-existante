@@ -1,4 +1,4 @@
-package com.youssefdev.etudiant.configuration.security;
+package com.youssefdev.user.configuration.security;
 
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -50,4 +50,5 @@ public class SecurityConfig {
         return http.build();
     }
 }
+
 

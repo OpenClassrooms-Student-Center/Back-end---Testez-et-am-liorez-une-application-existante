@@ -1,5 +1,6 @@
-package com.youssefdev.etudiant.dto;
+package com.youssefdev.user.dto;
 
 public record LoginResponse(String token) {
 }
+
 

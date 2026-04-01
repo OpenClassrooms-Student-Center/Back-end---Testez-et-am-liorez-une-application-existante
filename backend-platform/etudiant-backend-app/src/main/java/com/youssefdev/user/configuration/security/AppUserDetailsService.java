@@ -1,4 +1,4 @@
-package com.youssefdev.etudiant.configuration.security;
+package com.youssefdev.user.configuration.security;
 
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -30,4 +30,5 @@ public class AppUserDetailsService implements UserDetailsService {
                 .build();
     }
 }
+
 
