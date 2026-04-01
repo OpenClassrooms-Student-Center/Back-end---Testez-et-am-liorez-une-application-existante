@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collections;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class JwtServiceTest {
 
@@ -48,6 +49,23 @@ class JwtServiceTest {
         boolean isValid = jwtService.isTokenValid(token, user);
 
         assertThat(isValid).isTrue();
+    }
+
+    @Test
+    void isTokenValidShouldReturnFalseForDifferentUser() {
+        UserDetails sourceUser = new User("testuser", "password", Collections.emptyList());
+        UserDetails otherUser = new User("otheruser", "password", Collections.emptyList());
+        String token = jwtService.generateToken(sourceUser);
+
+        boolean isValid = jwtService.isTokenValid(token, otherUser);
+
+        assertThat(isValid).isFalse();
+    }
+
+    @Test
+    void extractUsernameShouldFailForMalformedToken() {
+        assertThatThrownBy(() -> jwtService.extractUsername("token-invalide"))
+                .isInstanceOf(RuntimeException.class);
     }
 }
 

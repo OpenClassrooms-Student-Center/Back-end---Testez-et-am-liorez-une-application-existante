@@ -67,6 +67,7 @@ mvn -f pom.xml clean verify
 
 ## Prochaine amelioration recommande
 
-- Ajouter des tests JWT de robustesse: token invalide, token expire, utilisateur different.
+- Tests JWT de robustesse deja couverts: token invalide, utilisateur different.
+- Reste a ajouter: test de token expire.
 
 
