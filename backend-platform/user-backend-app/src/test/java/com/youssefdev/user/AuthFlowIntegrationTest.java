@@ -55,6 +55,26 @@ class AuthFlowIntegrationTest {
         mockMvc.perform(get("/api/me"))
                 .andExpect(status().isUnauthorized());
     }
+
+    @Test
+    void loginWithInvalidCredentialsShouldReturnUnauthorized() throws Exception {
+        LoginRequest request = new LoginRequest("demo", "wrong-password");
+
+        mockMvc.perform(post("/api/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void loginWithBlankCredentialsShouldReturnBadRequest() throws Exception {
+        LoginRequest request = new LoginRequest("", "");
+
+        mockMvc.perform(post("/api/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest());
+    }
 }
 
 
