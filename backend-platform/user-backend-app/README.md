@@ -1,4 +1,4 @@
-# etudiant-backend-app
+# user-backend-app
 
 Application exemple du domaine user qui consomme `auth-core`.
 
@@ -21,7 +21,7 @@ setx JWT_SECRET "change_me_with_a_long_random_secret_key"
 setx APP_AUTH_DEMO_USER_LOGIN "demo"
 setx APP_AUTH_DEMO_USER_PASSWORD "{noop}demo123"
 
-mvn -f backend-platform/etudiant-backend-app/pom.xml spring-boot:run
+mvn -f backend-platform/user-backend-app/pom.xml spring-boot:run
 ```
 
 ## Documentation associee

@@ -2,14 +2,14 @@
 
 Monorepo Maven propre pour separer:
 - `auth-core`: librairie JWT reutilisable
-- `etudiant-backend-app`: application Spring Boot du domaine user qui consomme `auth-core`
+- `user-backend-app`: application Spring Boot du domaine user qui consomme `auth-core`
 
 ## Structure
 
 ```text
 backend-platform/
   auth-core/
-  etudiant-backend-app/
+  user-backend-app/
   docs/
   pom.xml
 ```
@@ -29,7 +29,7 @@ mvn -f backend-platform/pom.xml clean test
 
 1. `File > Open` puis choisir le dossier `backend-platform`.
 2. Laisser IntelliJ importer le projet Maven racine.
-3. Verifier que les 2 modules apparaissent: `auth-core`, `etudiant-backend-app`.
+3. Verifier que les 2 modules apparaissent: `auth-core`, `user-backend-app`.
 
 ## Conventions Git (simples)
 

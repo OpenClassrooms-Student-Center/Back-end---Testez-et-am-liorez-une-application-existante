@@ -8,7 +8,7 @@ Accepte
 
 Utiliser un monorepo Maven avec 2 modules:
 - `auth-core`
-- `etudiant-backend-app`
+- `user-backend-app`
 
 ## Consequences
 

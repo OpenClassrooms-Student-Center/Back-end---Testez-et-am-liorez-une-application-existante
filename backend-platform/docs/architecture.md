@@ -13,7 +13,7 @@ Contient le coeur technique reutilisable:
 - service de generation/validation de token
 - auto-configuration Spring Boot
 
-### `etudiant-backend-app`
+### `user-backend-app`
 
 Contient la logique applicative du domaine user:
 - endpoint `/api/login`

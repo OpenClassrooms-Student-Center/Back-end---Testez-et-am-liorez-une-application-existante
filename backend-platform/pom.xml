@@ -20,7 +20,7 @@
 
     <modules>
         <module>auth-core</module>
-        <module>etudiant-backend-app</module>
+        <module>user-backend-app</module>
     </modules>
 
     <properties>

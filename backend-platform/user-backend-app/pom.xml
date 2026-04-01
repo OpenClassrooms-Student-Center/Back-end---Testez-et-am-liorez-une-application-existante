@@ -10,8 +10,8 @@
         <version>1.0.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>etudiant-backend-app</artifactId>
-    <name>etudiant-backend-app</name>
+    <artifactId>user-backend-app</artifactId>
+    <name>user-backend-app</name>
     <description>Application backend consommant auth-core</description>
 
     <dependencies>

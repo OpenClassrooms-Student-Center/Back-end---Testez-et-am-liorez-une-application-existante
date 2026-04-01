@@ -35,7 +35,7 @@ mvn -f pom.xml clean test
 ## Gestion des incidents (minimal)
 
 - Reproduire le probleme avec logs + contexte.
-- Isoler la cause (module `auth-core` ou `etudiant-backend-app`).
+- Isoler la cause (module `auth-core` ou `user-backend-app`).
 - Corriger sur branche `fix/*`.
 - Rejouer tests unitaires + integration.
 - Deployer via procedure standard.

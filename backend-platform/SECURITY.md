@@ -19,7 +19,7 @@ Documenter les controles de securite du prototype backend et les actions de suiv
 
 ## Configuration sensible
 
-Fichier concerne: `etudiant-backend-app/src/main/resources/application.yml`
+Fichier concerne: `user-backend-app/src/main/resources/application.yml`
 
 - `jwt.secret`
 - `jwt.expiration-millis`
