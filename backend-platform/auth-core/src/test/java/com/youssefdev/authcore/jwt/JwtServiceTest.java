@@ -1,5 +1,6 @@
 package com.youssefdev.authcore.jwt;
 
+import io.jsonwebtoken.ExpiredJwtException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.core.userdetails.User;
@@ -66,6 +67,22 @@ class JwtServiceTest {
     void extractUsernameShouldFailForMalformedToken() {
         assertThatThrownBy(() -> jwtService.extractUsername("token-invalide"))
                 .isInstanceOf(RuntimeException.class);
+    }
+
+    @Test
+    void isTokenValidShouldReturnFalseForExpiredToken() throws InterruptedException {
+        JwtProperties shortLivedProperties = new JwtProperties();
+        shortLivedProperties.setSecret("testSecretKeyForJwtThatIsLongEnoughToBeValid1234567890");
+        shortLivedProperties.setExpirationMillis(1);
+        JwtService shortLivedJwtService = new JwtService(shortLivedProperties);
+
+        UserDetails user = new User("testuser", "password", Collections.emptyList());
+        String token = shortLivedJwtService.generateToken(user);
+
+        Thread.sleep(10);
+
+        assertThatThrownBy(() -> shortLivedJwtService.isTokenValid(token, user))
+                .isInstanceOf(ExpiredJwtException.class);
     }
 }
 
